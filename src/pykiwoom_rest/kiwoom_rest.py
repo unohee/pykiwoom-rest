@@ -14,6 +14,7 @@ from .order_api import OrderAPI
 from .program_api import ProgramAPI
 from .ranking_api import RankingAPI
 from .sector_api import SectorAPI
+from .spot_gold_api import SpotGoldAPI
 from .stock_api import StockAPI
 from .websocket_api import WebSocketAPI
 
@@ -104,6 +105,7 @@ class KiwoomRest:
         self.account_api = AccountAPI(**common_config)
         self.order_api = OrderAPI(**common_config)
         self.sector_api = SectorAPI(**common_config)
+        self.spot_gold_api = SpotGoldAPI(**common_config)
 
         # 인증 정보 공유
         self._sync_authentication()
@@ -130,6 +132,7 @@ class KiwoomRest:
             self.account_api,
             self.order_api,
             self.sector_api,
+            self.spot_gold_api,
         ]
 
         # 가장 최신 토큰 찾기
@@ -1132,3 +1135,207 @@ class KiwoomRest:
             cycle=cycle,
             exchange=exchange,
         )
+
+    # ========== 금현물(Spot Gold) 관련 메서드 ==========
+
+    def buy_gold(
+        self, stock_code: str, quantity: int, price: int, trade_type: str = "00"
+    ) -> Dict[str, Any]:
+        """금현물 매수주문 (kt50000)"""
+        return self.spot_gold_api.buy_gold(stock_code, quantity, price, trade_type=trade_type)
+
+    def sell_gold(
+        self, stock_code: str, quantity: int, price: int, trade_type: str = "00"
+    ) -> Dict[str, Any]:
+        """금현물 매도주문 (kt50001)"""
+        return self.spot_gold_api.sell_gold(stock_code, quantity, price, trade_type=trade_type)
+
+    def modify_gold_order(
+        self,
+        stock_code: str,
+        original_order_no: str,
+        quantity: int,
+        price: int,
+    ) -> Dict[str, Any]:
+        """금현물 정정주문 (kt50002)"""
+        return self.spot_gold_api.modify_gold_order(stock_code, original_order_no, quantity, price)
+
+    def cancel_gold_order(
+        self, stock_code: str, original_order_no: str, quantity: int
+    ) -> Dict[str, Any]:
+        """금현물 취소주문 (kt50003)"""
+        return self.spot_gold_api.cancel_gold_order(stock_code, original_order_no, quantity)
+
+    def get_gold_balance(self) -> Dict[str, Any]:
+        """금현물 잔고확인 (kt50020)"""
+        return self.spot_gold_api.get_gold_balance()
+
+    def get_gold_deposit(self) -> Dict[str, Any]:
+        """금현물 예수금 (kt50021)"""
+        return self.spot_gold_api.get_gold_deposit()
+
+    def get_gold_order_execution_all(
+        self,
+        order_date: str,
+        query_type: str = "1",
+        market_deal_type: str = "5",
+        stock_bond_type: str = "0",
+        sell_buy_type: str = "0",
+        stock_code: str = "",
+        from_order_no: str = "",
+        domestic_exchange_type: str = "%",
+    ) -> Dict[str, Any]:
+        """금현물 주문체결전체조회 (kt50030)"""
+        return self.spot_gold_api.get_gold_order_execution_all(
+            order_date,
+            query_type=query_type,
+            market_deal_type=market_deal_type,
+            stock_bond_type=stock_bond_type,
+            sell_buy_type=sell_buy_type,
+            stock_code=stock_code,
+            from_order_no=from_order_no,
+            domestic_exchange_type=domestic_exchange_type,
+        )
+
+    def get_gold_order_execution(
+        self,
+        order_date: str,
+        query_type: str = "1",
+        stock_bond_type: str = "0",
+        sell_buy_type: str = "0",
+        stock_code: str = "",
+        from_order_no: str = "",
+        domestic_exchange_type: str = "%",
+    ) -> Dict[str, Any]:
+        """금현물 주문체결조회 (kt50031)"""
+        return self.spot_gold_api.get_gold_order_execution(
+            order_date,
+            query_type=query_type,
+            stock_bond_type=stock_bond_type,
+            sell_buy_type=sell_buy_type,
+            stock_code=stock_code,
+            from_order_no=from_order_no,
+            domestic_exchange_type=domestic_exchange_type,
+        )
+
+    def get_gold_trade_history(
+        self,
+        start_date: str,
+        end_date: str,
+        history_type: str = "0",
+        stock_code: str = "",
+    ) -> Dict[str, Any]:
+        """금현물 거래내역조회 (kt50032)"""
+        return self.spot_gold_api.get_gold_trade_history(
+            start_date, end_date, history_type=history_type, stock_code=stock_code
+        )
+
+    def get_gold_unfilled(
+        self,
+        order_date: str,
+        query_type: str = "1",
+        market_deal_type: str = "5",
+        stock_bond_type: str = "0",
+        sell_buy_type: str = "0",
+        stock_code: str = "",
+        from_order_no: str = "",
+        domestic_exchange_type: str = "%",
+    ) -> Dict[str, Any]:
+        """금현물 미체결조회 (kt50075)"""
+        return self.spot_gold_api.get_gold_unfilled(
+            order_date,
+            query_type=query_type,
+            market_deal_type=market_deal_type,
+            stock_bond_type=stock_bond_type,
+            sell_buy_type=sell_buy_type,
+            stock_code=stock_code,
+            from_order_no=from_order_no,
+            domestic_exchange_type=domestic_exchange_type,
+        )
+
+    def get_gold_conclusion_trend(self, stock_code: str) -> Dict[str, Any]:
+        """금현물체결추이 (ka50010)"""
+        return self.spot_gold_api.get_gold_conclusion_trend(stock_code)
+
+    def get_gold_daily_trend(
+        self, stock_code: str, base_date: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """금현물일별추이 (ka50012)"""
+        return self.spot_gold_api.get_gold_daily_trend(stock_code, base_date=base_date)
+
+    def get_gold_expected_execution(self, stock_code: str) -> Dict[str, Any]:
+        """금현물예상체결 (ka50087)"""
+        return self.spot_gold_api.get_gold_expected_execution(stock_code)
+
+    def get_gold_market_price(self, stock_code: str) -> Dict[str, Any]:
+        """금현물 시세정보 (ka50100)"""
+        return self.spot_gold_api.get_gold_market_price(stock_code)
+
+    def get_gold_orderbook(self, stock_code: str, tick_scope: str = "1") -> Dict[str, Any]:
+        """금현물 호가 (ka50101)"""
+        return self.spot_gold_api.get_gold_orderbook(stock_code, tick_scope=tick_scope)
+
+    def get_gold_investor_status(self) -> Dict[str, Any]:
+        """금현물투자자현황 (ka52301)"""
+        return self.spot_gold_api.get_gold_investor_status()
+
+    def get_gold_tick_chart(
+        self, stock_code: str, tick_scope: str = "1", upd_stkpc_tp: str = "1"
+    ) -> Dict[str, Any]:
+        """금현물틱차트조회요청 (ka50079)"""
+        return self.spot_gold_api.get_gold_tick_chart(
+            stock_code, tick_scope=tick_scope, upd_stkpc_tp=upd_stkpc_tp
+        )
+
+    def get_gold_minute_chart(
+        self, stock_code: str, tick_scope: str = "1", upd_stkpc_tp: str = "1"
+    ) -> Dict[str, Any]:
+        """금현물분봉차트조회요청 (ka50080)"""
+        return self.spot_gold_api.get_gold_minute_chart(
+            stock_code, tick_scope=tick_scope, upd_stkpc_tp=upd_stkpc_tp
+        )
+
+    def get_gold_daily_chart(
+        self,
+        stock_code: str,
+        base_date: Optional[str] = None,
+        upd_stkpc_tp: str = "1",
+    ) -> Dict[str, Any]:
+        """금현물일봉차트조회요청 (ka50081)"""
+        return self.spot_gold_api.get_gold_daily_chart(
+            stock_code, base_date=base_date, upd_stkpc_tp=upd_stkpc_tp
+        )
+
+    def get_gold_weekly_chart(
+        self,
+        stock_code: str,
+        base_date: Optional[str] = None,
+        upd_stkpc_tp: str = "1",
+    ) -> Dict[str, Any]:
+        """금현물주봉차트조회요청 (ka50082)"""
+        return self.spot_gold_api.get_gold_weekly_chart(
+            stock_code, base_date=base_date, upd_stkpc_tp=upd_stkpc_tp
+        )
+
+    def get_gold_monthly_chart(
+        self,
+        stock_code: str,
+        base_date: Optional[str] = None,
+        upd_stkpc_tp: str = "1",
+    ) -> Dict[str, Any]:
+        """금현물월봉차트조회요청 (ka50083)"""
+        return self.spot_gold_api.get_gold_monthly_chart(
+            stock_code, base_date=base_date, upd_stkpc_tp=upd_stkpc_tp
+        )
+
+    def get_gold_intraday_tick_chart(
+        self, stock_code: str, tick_scope: str = "1"
+    ) -> Dict[str, Any]:
+        """금현물당일틱차트조회요청 (ka50091)"""
+        return self.spot_gold_api.get_gold_intraday_tick_chart(stock_code, tick_scope=tick_scope)
+
+    def get_gold_intraday_minute_chart(
+        self, stock_code: str, tick_scope: str = "1"
+    ) -> Dict[str, Any]:
+        """금현물당일분봉차트조회요청 (ka50092)"""
+        return self.spot_gold_api.get_gold_intraday_minute_chart(stock_code, tick_scope=tick_scope)

@@ -18,6 +18,7 @@ from .chart_api import ChartAPI
 from .order_api import OrderAPI
 from .ranking_api import RankingAPI
 from .sector_api import SectorAPI
+from .spot_gold_api import SpotGoldAPI
 from .stock_api import StockAPI
 from .unified_kiwoom_base import UnifiedKiwoomAPIBase
 
@@ -68,6 +69,7 @@ class UnifiedKiwoomRest:
         self.account_api = self._create_shared_api(AccountAPI)
         self.order_api = self._create_shared_api(OrderAPI)
         self.sector_api = self._create_shared_api(SectorAPI)
+        self.spot_gold_api = self._create_shared_api(SpotGoldAPI)
 
         self._closed = False
 

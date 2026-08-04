@@ -8,7 +8,7 @@ from pykiwoom_rest.kiwoom_rest import KiwoomRest
 
 def _rest():
     rest = object.__new__(KiwoomRest)
-    for name in ("auth_api", "stock_api", "investor_api", "program_api", "chart_api", "ranking_api", "account_api", "order_api", "sector_api"):
+    for name in ("auth_api", "stock_api", "investor_api", "program_api", "chart_api", "ranking_api", "account_api", "order_api", "sector_api", "spot_gold_api"):
         api = Mock()
         api.access_token = None
         api.token_expires = None

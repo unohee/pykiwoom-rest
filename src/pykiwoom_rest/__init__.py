@@ -29,6 +29,7 @@ from .kiwoom_rest_base import KiwoomRestBase
 from .program_api import ProgramAPI
 from .ranking_api import RankingAPI
 from .response_model import APIResponse
+from .spot_gold_api import SpotGoldAPI
 from .stock_api import StockAPI
 
 # WebSocket API (실시간 시세)
@@ -48,6 +49,7 @@ __all__ = [
     "ProgramAPI",
     "ChartAPI",
     "RankingAPI",
+    "SpotGoldAPI",
     # WebSocket API (실시간 시세)
     "WebSocketAPI",
     "WebSocketClient",
