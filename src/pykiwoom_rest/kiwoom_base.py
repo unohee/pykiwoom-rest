@@ -420,7 +420,10 @@ class KiwoomAPIBase(BaseAPIClient, RaiseWithTraceMixin):
         expires_at = token_payload.get("expires_at") or token_payload.get("expires_dt")
         if expires_at:
             try:
-                return datetime.fromisoformat(str(expires_at).replace("Z", "+00:00")).replace(tzinfo=None)
+                if "-" in expires_at:
+                    return datetime.fromisoformat(str(expires_at).replace("Z", "+00:00")).replace(tzinfo=None)
+                else:
+                    return datetime.strptime(expires_at, "%Y%m%d%H%M%S").replace(tzinfo=None)
             except ValueError:
                 self.logger.warning("토큰 만료 시각 파싱 실패: %s", expires_at)
 
